@@ -10,4 +10,8 @@ router.get("/admin/dashboard", auth.authuser, auth.authorizeRoles("admin"), auth
 router.get("/common/dashboard", auth.authuser, auth.authorizeRoles("admin", "employee", "manager", "customer"), authController.commonDashboard)
 router.get("/logout", authController.logoutUser)
 
+// Register first admin (no auth required)
+router.post("/register-admin", authController.createFirstAdmin)
+
+
 module.exports = router

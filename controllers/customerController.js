@@ -3,7 +3,7 @@ const Customer = require("../models/customerModel")
 // CREATE a new customer
 exports.createCustomer = async (req, res) => {
     try {
-        const { name, email, phone, address, deviceType, status } = req.body
+        const { name, email, password, phone, address, deviceType, status } = req.body
 
         const existingCustomer = await Customer.findOne({ email })
         if (existingCustomer) {
@@ -13,6 +13,7 @@ exports.createCustomer = async (req, res) => {
         const newCustomer = new Customer({
             name,
             email,
+            password,
             phone,
             address,
             deviceType,

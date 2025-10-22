@@ -66,3 +66,27 @@ exports.logoutUser = (req, res) => {
     res.status(200).json({ message: "Logged out successfully" })
 }
 
+// First admin registration (no auth required)
+exports.createFirstAdmin = async (req, res) => {
+    try {
+        const { firstname, lastname, email, username, password } = req.body
+        // Check if an admin already exists
+        const existingAdmin = await User.findOne({ usertype: "admin" })
+        if (existingAdmin) {
+            return res.status(403).json({ message: "Admin already exists" })
+        }
+        const hashedPassword = await bcrypt.hash(password, 10)
+        const admin = await User.create({
+            firstname,
+            lastname,
+            email,
+            username,
+            password: hashedPassword,
+            usertype: "admin"
+        })
+        res.status(201).json({ message: "First admin created", user: admin })
+    } catch (err) {
+        res.status(500).json({ message: err.message })
+    }
+}
+

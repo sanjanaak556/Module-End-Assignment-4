@@ -11,6 +11,11 @@ const customerSchema = new mongoose.Schema(
             required: [true, "Email is required"],
             unique: true,
         },
+        password: {
+            type: String,
+            required: [true, "Email is required"],
+            unique: true,
+        },
         phone: {
             type: String,
             required: [true, "Phone number is required"],
