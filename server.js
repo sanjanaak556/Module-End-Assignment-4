@@ -16,10 +16,12 @@ app.get('/', (req, res) => {
 // Import routes
 const customerRoutes = require("./routes/customerRoutes")
 const caseRoutes = require("./routes/caseRoutes")
+const authRoutes = require("./routes/authRoutes")
 
 // Use routes
 app.use("/api/customers", customerRoutes)
 app.use("/api/cases", caseRoutes)
+app.use("/api/auth", authRoutes)
 
 app.listen(process.env.PORT, () => {
     console.log(`listening at port ${process.env.PORT}`)

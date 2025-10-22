@@ -50,6 +50,11 @@ exports.getProfile = (req, res) => {
     res.status(200).json({ message: "Success", user: req.user })
 }
 
+// Admin Dashboard
+exports.adminDashboard = (req, res) => {
+    res.status(200).json({ message: `Welcome Admin, ${req.user.username}`, user: req.user })
+}
+
 // Common dashboard
 exports.commonDashboard = (req, res) => {
     res.json({ message: `Welcome ${req.user.usertype}, ${req.user.username}` })
